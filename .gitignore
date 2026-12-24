@@ -1,0 +1,7 @@
+node_modules/
+tools/.venv/
+tools/**/__pycache__/
+tools/.cache/
+tools/art/.cache/
+tests/zrzuty/
+.DS_Store

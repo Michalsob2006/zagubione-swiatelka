@@ -1,0 +1,7 @@
+// Mały serwer lokalny bez zależności:  node tools/serve.mjs [port]
+import http from 'node:http'; import { readFile, stat } from 'node:fs/promises'; import path from 'node:path'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public'), port = +(process.argv[2] || process.env.PORT || 8080);
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8' };
+http.createServer(async (q, r) => {
+  try { let p = path.normalize(path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname))); if (p !== root && !p.startsWith(root + path.sep)) throw 0; if ((await stat(p)).isDirectory()) p = path.join(p, 'index.html'); const b = await readFile(p); r.writeHead(200, { 'content-type': T[path.extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-cache' }); r.end(b); } catch { r.writeHead(404); r.end('404'); }
+}).listen(port, () => { console.log(`Gra działa:  http://localhost:${port}`); for (const a of Object.values(os.networkInterfaces()).flat()) if (a.family === 'IPv4' && !a.internal) console.log(`W tej samej sieci Wi-Fi:  http://${a.address}:${port}`); });

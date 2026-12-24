@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiktoria i zagubione światełka</title>
+<meta name="description" content="Mała świąteczna przygoda w zaśnieżonym miasteczku.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1030">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Światełka">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="modulepreload" href="src/main.js">
+<style>
+@font-face{font-family:"Jersey 15";src:url(assets/Jersey15-Regular.ttf);font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;background:#0b1030}
+body{margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#0b1030;color:#fff6e6;font:22px/1.25 "Jersey 15",ui-monospace,monospace}
+#gra{display:block;position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:0}
+#sonda{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#ladowanie{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#0b1030}
+#ladowanie img{width:112px;height:112px;image-rendering:pixelated;border-radius:24px}
+#ladowanie div{width:168px;height:8px;background:#1b2350;overflow:hidden}
+#pasek{display:block;height:100%;background:#ffd35a;transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
+#blad{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:#0b1030}
+#blad[hidden]{display:none}
+#czytnik{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button{font:inherit;color:#fff;background:#b8324a;border:0;box-shadow:0 4px 0 #7a1830,0 0 0 4px #120f26;padding:10px 28px;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #7a1830,0 0 0 4px #120f26}
+button:focus-visible{outline:3px solid #ffd35a;outline-offset:6px}
+.zdjecia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:calc(16px + env(safe-area-inset-top,0px)) 0 calc(24px + env(safe-area-inset-bottom,0px));background:rgba(8,10,34,.72);animation:zanik .5s ease-out}
+.tasma{flex:none;display:flex;gap:28px;max-width:100%;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;padding:24px max(24px,calc(50vw - 170px));scrollbar-width:none;touch-action:pan-x}
+.tasma::-webkit-scrollbar{display:none}
+figure{flex:none;margin:0;scroll-snap-align:center;background:#fff8ec;padding:14px 14px 12px;color:#3a1838;text-align:center;box-shadow:0 0 0 4px #120f26,0 14px 0 rgba(7,9,28,.5);transform:rotate(var(--r));animation:wpada .7s cubic-bezier(.2,1.2,.4,1) var(--d) backwards}
+figure img{display:block;width:min(300px,72vw);height:min(300px,44vh,72vw);object-fit:cover;background:#1b2350}
+figcaption{padding-top:10px;max-width:min(300px,72vw)}
+@media (max-height:480px){.zdjecia{gap:6px}.tasma{padding-top:14px;padding-bottom:20px}button{padding:6px 24px}}
+@keyframes zanik{from{opacity:0}}
+@keyframes wpada{from{opacity:0;transform:translateY(-60px) rotate(0)}}
+@media (prefers-reduced-motion:reduce){figure,.zdjecia{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gra" tabindex="0" role="application" aria-label="Wiktoria i zagubione światełka. Sterowanie: WASD lub strzałki, E lub spacja, Escape."></canvas>
+<div id="sonda" aria-hidden="true"></div>
+<div id="czytnik" aria-live="polite"></div>
+<div id="ladowanie"><img src="assets/icon-192.png" alt=""><div><i id="pasek"></i></div></div>
+<div id="blad" hidden>Nie udało się wczytać gry. Sprawdź połączenie i odśwież stronę.</div>
+<noscript>Ta gra potrzebuje JavaScriptu.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

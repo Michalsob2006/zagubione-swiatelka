@@ -1,0 +1,2 @@
+Wrzuć tutaj zdjęcia (jpg, png, webp) i dopisz je w public/config.js, a potem uruchom: npm run build
+Uwaga: po publikacji na publicznym hostingu każdy, kto zna adres gry, może te zdjęcia zobaczyć.
