@@ -7,7 +7,7 @@ export default {
   wiadomosc: 'Wesołych Świąt,|Wiktoria!',
 
   // Mniejszy dopisek pod spodem (może być pusty: '')
-  podpis: '',
+  podpis: 'Michał',
 
   // Kartka w czerwonej skrzynce pocztowej obok domku Wiktorii.
   kartka: [

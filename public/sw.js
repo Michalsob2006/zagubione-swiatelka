@@ -1,5 +1,5 @@
 // Plik generowany: npm run build
-const WERSJA = 'swiatelka-ff05b00e9f09', PLIKI = [
+const WERSJA = 'swiatelka-aa7cb8308504', PLIKI = [
  "./",
  "assets/Jersey15-Regular.ttf",
  "assets/apple-touch-icon.png",

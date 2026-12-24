@@ -21,7 +21,7 @@ def small():
         if k=='dt' and w%2==0: a[y if low else 1,w//2]=1
         if k=='og': a[10,w-2]=1; a[11,w-2]=0; a[11,w-1]=1
         out[ch]=a
-    l=np.zeros((13,4),bool); l[3:9,1]=1; l[9,2]=1; l[5,2]=1; l[6,0]=1; l[5,1]=1; out['ł']=l[:,:3]
+    l=np.zeros((13,3),bool); l[3:10,1]=1; l[5,2]=1; l[7,0]=1; out['ł']=l
     L=np.zeros((13,5),bool); L[3:10,1]=1; L[9,1:5]=1; L[5,2]=1; L[6,1]=1; L[7,0]=1; L[4,3]=0; out['Ł']=L
     return out
 def big(path,size=24):
